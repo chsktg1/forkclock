@@ -1,0 +1,10 @@
+{
+  "name": "Retry with backoff",
+  "spans": [
+    { "id": "A", "name": "Lookup · attempt 1", "durationMs": 2000, "dependsOn": [], "parentId": "lookup" },
+    { "id": "B", "name": "Analysis agent", "durationMs": 5000, "dependsOn": [] },
+    { "id": "W", "name": "Backoff", "kind": "wait", "durationMs": 1000, "dependsOn": ["A"], "parentId": "lookup" },
+    { "id": "C", "name": "Lookup · attempt 2", "durationMs": 4000, "dependsOn": ["W"], "parentId": "lookup" },
+    { "id": "M", "name": "Merge", "durationMs": 1000, "dependsOn": ["B", "C"] }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Tied branches",
+  "spans": [
+    { "id": "A", "name": "Research agent", "durationMs": 6000, "dependsOn": [] },
+    { "id": "B", "name": "Analysis agent", "durationMs": 6000, "dependsOn": [] },
+    { "id": "M", "name": "Merge", "durationMs": 2000, "dependsOn": ["A", "B"] }
+  ]
+}
